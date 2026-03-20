@@ -2,207 +2,51 @@
 <html>
 	<head>
 		<meta charset="utf-8" />
-		<!-- add a title for the overall map page here -->
-		<title>Lexington Code Violations</title>
+		<title>Lexington Code Enforcement Violations</title>
 	
-		<!-- Mapbox js -->
-		<script src='https://api.tiles.mapbox.com/mapbox.js/v1.6.3/mapbox.js'></script>
+		<!-- Leaflet CSS -->
+		<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
 
-		<!-- Mapbox stylesheet -->
-		<link href='https://api.tiles.mapbox.com/mapbox.js/v1.6.3/mapbox.css' rel='stylesheet' />
+		<!-- Leaflet JS -->
+		<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 
-		<!-- Latest compiled and minified CSS -->
-		<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css" integrity="sha384-1q8mTJOASx8j1Au+a5WDVnPi2lkFfwwEAa8hDDdjZlpLegxhjVME1fgjWPGmkzs7" crossorigin="anonymous">
+		<!-- Bootstrap CSS -->
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/css/bootstrap.min.css" crossorigin="anonymous">
 
-		<!-- Optional theme -->
-		<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap-theme.min.css" integrity="sha384-fLW2N01lMqjakBkx3l/M9EahuwpSfeNvV63J5ezn3uZzapT0u7EYsXMjQV+0En5r" crossorigin="anonymous">
+		<!-- Bootstrap theme -->
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/css/bootstrap-theme.min.css" crossorigin="anonymous">
 
-		<!-- JQuery -->
-		<script src="http://code.jquery.com/jquery-1.10.2.min.js"></script>
+		<!-- jQuery -->
+		<script src="https://code.jquery.com/jquery-3.7.1.min.js" crossorigin="anonymous"></script>
 
-		<!-- Latest compiled and minified Bootstrap -->
-		<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/js/bootstrap.min.js" integrity="sha384-0mSbJDEHialfmuBBQP6A4Qrprq5OVfW37PRR3j5ELqxss1yVqOtnepnHVP9aJ7xS" crossorigin="anonymous"></script>
+		<!-- Bootstrap JS -->
+		<script src="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/js/bootstrap.min.js" crossorigin="anonymous"></script>
 
-		<!-- Mapbox version of Leaflet Markercluster js -->
-		<script src='//api.tiles.mapbox.com/mapbox.js/plugins/leaflet-markercluster/v0.4.0/leaflet.markercluster.js'></script>
-
-		<!-- Mapbox version of Leaflet Markercluster CSS files -->
-		<link href='//api.tiles.mapbox.com/mapbox.js/plugins/leaflet-markercluster/v0.4.0/MarkerCluster.css' rel='stylesheet' />
-		<link href='//api.tiles.mapbox.com/mapbox.js/plugins/leaflet-markercluster/v0.4.0/MarkerCluster.Default.css' rel='stylesheet' />
-	
-		<!-- Stamen Tiles -->
-		<script src="http://maps.stamen.com/js/tile.stamen.js"></script>
-	
-			<style>
-				html, body, #map {
-					height: 100%;
-					width: 100%;
-					padding: 0;
-					margin: 0;
-				}
-				.marker-cluster-small, .marker-cluster-medium, .marker-cluster-large {
-					background-color: rgba(141, 158, 226, 0.6);
-				}
-				.marker-cluster-small div, .marker-cluster-medium div, .marker-cluster-large div  {
-					background-color: rgba(0, 51, 160, 0.6);
-				}
-				.panel-fixed {
-					position: absolute;
-					bottom: 15px;
-					right: 15px;
-					margin-left: 60px;
-					width: 410px;
-					text-align: center;
-					z-index: 50;
-				}
-				.legend {
-				line-height: 18px;
-				color: #333333;
-				font-family: 'Open Sans', Helvetica, sans-serif;
-				padding: 6px 8px;
-				background: white;
-				background: rgba(255,255,255,0.8);
-				box-shadow: 0 0 15px rgba(0,0,0,0.2);
-				border-radius: 5px;
-				}
-
-				.legend i {
-					width: 18px;
-					height: 18px;
-					float: left;
-					margin-right: 8px;
-					opacity: 0.7;
-				}
-
-				.legend img {
-					width: 18px;
-					height: 18px;
-					float: left;
-				}
-
-				.legend p {
-					font-size: 12px;
-					line-height: 18px;
-					margin: 0;
-				}
-			</style>
+		<!-- Leaflet MarkerCluster -->
+		<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+		<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+		<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+		<link rel="stylesheet" href="css/styles.css" />
 	</head>
 <body>
 
-<div class="panel group">
-	<div class="panel panel-primary panel-fixed">
-		<div class="panel-heading">
-			<h3 class="panel-title"><span class="title">Lexington Code Violations</span>  <a data-toggle="collapse" href="#collapse1"><span class="glyphicon glyphicon-chevron-down"></span></a>
-			</h3>
-		</div>
-		<div id="collapse1" class="panel-collapse collapse">
-			<div class="panel-body">
-				<span class="description"></span>
-			 	 		Lexington Code Enforcement Cases<br>
-						This map depicts the distribution of cases across all of Lexington-Fayette as well as providing information about the individual cases.<br>
-						The data for this map is available from <a href="http://www.civicdata.com/organization/lexington-ky">CivicData</a>.
-					</span>
+	<div id="map"></div>
+	<div class="ui-rail">
+		<div class="panel group panel-fixed">
+			<div class="panel panel-primary">
+				<div class="panel-heading">
+					<h3 class="panel-title">Lexington Code Enforcement Violations</h3>
+				</div>
+				<div class="panel-body map-description">
+					<p>This map shows <strong>code enforcement cases</strong> in Lexington-Fayette. Tracts are shaded by <strong>violations per 100 addresses</strong>, and markers represent addresses with one or more violations.</p>
+					<p>Hover a marker to inspect violations. Click a marker to pin the details. </p>
+					<p class="data-credit"><small>Data: <a href="http://www.civicdata.com/organization/lexington-ky" target="_blank">CivicData — Lexington, KY</a> &middot; 2015</small></p>
+				</div>
 			</div>
 		</div>
+		<div id="info-panel" class="info"></div>
+		<div id="legend-panel" class="legend"></div>
 	</div>
-</div>
-
-	<div id="map"></div>
-	<script>
-
-	// Add baselayer
-	var baseLayer = new L.StamenTileLayer("toner-lite");
-
-	// Create Leaflet Control Object for Legend
-	var legend = L.control({position: 'topright'});
-
-	// Function that runs when legend is added to map
-	legend.onAdd = function (map) {
-
-		// Create Div Element and Populate it with HTML
-		var div = L.DomUtil.create('div', 'legend');
-		div.innerHTML += '<b>Violation Density</b><br />';
-		div.innerHTML += 'by Census Tract<br />';
-		div.innerHTML += '<small>Violations/100 Addresses</small><br />';
-		div.innerHTML += '<i style="background: #a50f15"></i><p>13+</p>';
-		div.innerHTML += '<i style="background: #de2d26"></i><p>10-13</p>';
-		div.innerHTML += '<i style="background: #fb6a4a"></i><p>7-10</p>';
-		div.innerHTML += '<i style="background: #fcae91"></i><p>3-7</p>';
-		div.innerHTML += '<i style="background: #fee5d9"></i><p>0-3</p>';
-		/*div.innerHTML += '<hr>Individual Violations';
-		div.innerHTML += '<br /><img src="images/rodent_open.png">Cited';
-		div.innerHTML += '<br /><img src="images/rodent.png">Corrected';*/
-
-
-		// Return the Legend div containing the HTML content
-		return div;
-	};
-
-	var dataLayer = null;
-
-	//add datalayer layer
- 	$.getJSON("data/codenorm.geojson", function(data) {
-		dataLayer = L.geoJson(data, {style: style});
-		// Set function for color ramp
-		function setColor(density) {
-				 return density > 13 ? '#a50f15' :
-					 density > 10 ? '#de2d26' :
-					 density > 7 ? '#fb6a4a' :
-					 density > 3 ? '#fcae91' :
-					 '#fee5d9';
-			 };
-
-			 // Set style function that sets fill color property equal to rodent density
-			 function style(feature) {
-			 return {
-			 fillColor: setColor(feature.properties.nuis100),
-			 fillOpacity: 0.7,
-			 weight: 2,
-			 opacity: 1,
-			 color: '#ffffff',
-			 dashArray: '3'
-			 }
-			 };
-	});
-	//define the cluster layer
-	var markers = L.markerClusterGroup({
-		//spiderfyOnMaxZoom: false,
-		showCoverageOnHover: false,
-	});
-
-	//get geojson
-	$.getJSON("data/violations.geojson", function(data) {
-		var geojson = L.geoJson(data, {
-			pointToLayer: function (feature, latlng) {
-				return L.circleMarker (latlng, {
-					radius: 4,
-					fillColor: "#2eb8b8",
-					color: "#000",
-					weight: 1,
-					opacity: 1,
-					fillOpacity: 0.8
-				});
-			},
-			onEachFeature: function (feature, layer) {
-				/*// USE A CUSTOM MARKER
-				layer.setIcon(L.mapbox.marker.icon({'marker-symbol': 'circle-stroked', 'marker-color': '59245f'}));*/
-
-				//add popup
-				var props = layer.feature.properties;
-				layer.bindPopup("<b>" + "Address: " + "</b>" + props.Address + "<br>" + "<b>" + "Date Opened: " + "</b>" + props.DateOpened + "<br>" + "<b>" + "Outcome: " + "</b>" + props.Status);
-			}
-		});
-
-		markers.addLayer(geojson);
-
-		//add the map
-		var map = L.map('map', {maxZoom: 20}).fitBounds(markers.getBounds());
-		baseLayer.addTo(map);
-		dataLayer.addTo(map);
-		markers.addTo(map);
-		legend.addTo(map);
-	});
-
-	</script>
+	<script src="js/main.js"></script>
 </body>
 </html>

@@ -1,0 +1,258 @@
+html,
+body,
+#map {
+	height: 100%;
+	width: 100%;
+	padding: 0;
+	margin: 0;
+}
+
+.ui-rail {
+	position: absolute;
+	top: 10px;
+	right: 14px;
+	bottom: 10px;
+	width: 400px;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	z-index: 1000;
+	pointer-events: none;
+}
+
+.ui-rail > * {
+	pointer-events: auto;
+}
+
+.ui-rail > .panel.group.panel-fixed {
+	background: transparent;
+	border: 0;
+	box-shadow: none;
+	padding: 0;
+}
+
+#map.theme-dark .marker-cluster-small,
+#map.theme-dark .marker-cluster-medium,
+#map.theme-dark .marker-cluster-large {
+	background-color: rgba(255, 111, 97, 0.3);
+}
+
+#map.theme-dark .marker-cluster-small div,
+#map.theme-dark .marker-cluster-medium div,
+#map.theme-dark .marker-cluster-large div {
+	background-color: rgba(255, 111, 97, 0.88);
+	color: #ffffff;
+	font-weight: bold;
+}
+
+.panel-fixed {
+	position: relative;
+	width: 100%;
+	text-align: center;
+	margin: 0;
+	z-index: 1;
+}
+
+.panel.panel-primary {
+	background: rgba(18, 20, 32, 0.92);
+	border: 1px solid rgba(124, 92, 255, 0.35);
+	box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+	border-radius: 10px;
+	overflow: hidden;
+}
+
+.panel-primary > .panel-heading {
+	background: linear-gradient(135deg, rgba(49, 27, 146, 0.96), rgba(92, 62, 240, 0.92));
+	border-color: rgba(124, 92, 255, 0.45);
+	background-image: none;
+	color: #f5f3ff;
+	padding-top: 8px;
+	padding-bottom: 8px;
+}
+
+.panel-primary > .panel-heading .panel-title {
+	font-size: 15px;
+	font-weight: 600;
+	letter-spacing: 0.2px;
+}
+
+.panel-body {
+	background: rgba(14, 16, 28, 0.96);
+	color: #e9ecff;
+	border-top: 1px solid rgba(124, 92, 255, 0.18);
+	padding: 10px 12px;
+}
+
+.panel-body p {
+	color: #d7dbf7;
+	margin: 0 0 8px;
+}
+
+.panel-body strong {
+	color: #ffffff;
+}
+
+.panel-body small,
+.panel-body small a {
+	color: #c5c9eb;
+}
+
+.panel-body a {
+	color: #ff8b7f;
+}
+
+.panel-body a:hover,
+.panel-body a:focus {
+	color: #ffc1ba;
+}
+
+.panel-body.map-description {
+	text-align: left;
+	font-size: 13px;
+}
+
+.panel-body .data-credit {
+	margin-bottom: 0;
+}
+
+.info {
+	padding: 8px 12px;
+	background: rgba(255, 255, 255, 0.9);
+	box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+	border-radius: 5px;
+	font-family: 'Open Sans', Helvetica, sans-serif;
+	font-size: 12px;
+	line-height: 1.6;
+	min-width: 160px;
+	min-height: 180px;
+	flex: 0 1 auto;
+	overflow-y: auto;
+}
+
+.info.info-empty {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	text-align: center;
+	gap: 4px;
+}
+
+.info.info-empty h4 {
+	margin-bottom: 0;
+}
+
+.info h4 {
+	margin: 0 0 4px;
+	font-size: 13px;
+	color: #333;
+}
+
+.info .info-address-title {
+	font-size: 18px;
+	line-height: 1.25;
+	font-weight: 700;
+	margin-bottom: 6px;
+	color: #1e1e1e;
+	text-align: center;
+}
+
+.info .na {
+	color: #aaa;
+	font-style: italic;
+}
+
+.info .tract-summary {
+	margin-top: 8px;
+	padding: 8px 10px;
+	background: rgba(124, 92, 255, 0.12);
+	border: 1px solid rgba(124, 92, 255, 0.22);
+	border-radius: 6px;
+}
+
+.info .tract-summary h5 {
+	margin: 0 0 6px;
+	font-size: 13px;
+	font-weight: bold;
+	color: #4e36cc;
+}
+
+.info .info-pin-note {
+	font-size: 12px;
+}
+
+.info .info-entry {
+	margin-bottom: 6px;
+}
+
+.legend {
+	line-height: 20px;
+	color: #333333;
+	font-family: 'Open Sans', Helvetica, sans-serif;
+	font-size: 14px;
+	padding: 10px 12px;
+	margin-top: 2px;
+	background: rgba(255, 255, 255, 0.8);
+	box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+	border-radius: 5px;
+}
+
+.legend .legend-title {
+	font-size: 14px;
+	font-weight: 700;
+	line-height: 1.3;
+	margin-bottom: 4px;
+}
+
+.legend .legend-subtitle {
+	font-size: 12px;
+	color: #555;
+	margin-bottom: 6px;
+}
+
+.legend i {
+	width: 18px;
+	height: 18px;
+	float: left;
+	margin-right: 8px;
+	opacity: 0.7;
+}
+
+.legend .legend-marker {
+	background: #ff6f61;
+	border-radius: 50%;
+}
+
+.legend p {
+	font-size: 14px;
+	line-height: 20px;
+	margin: 0;
+}
+
+.legend .legend-scale {
+	width: 100%;
+	display: block;
+	box-sizing: border-box;
+	height: 12px;
+	margin: 6px 0 4px;
+	border-radius: 999px;
+	background: linear-gradient(90deg, #dfe7ff 0%, #bccbff 20%, #93a9ff 40%, #7c5cff 60%, #5c3ef0 80%, #311b92 100%);
+	border: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.legend .legend-labels {
+	display: flex;
+	justify-content: space-between;
+	font-size: 12px;
+	line-height: 1.2;
+	margin-bottom: 6px;
+}
+
+.ui-divider {
+	margin: 6px 0;
+}
+
+.leaflet-bottom.leaflet-left {
+	margin-bottom: 20px;
+}
+
